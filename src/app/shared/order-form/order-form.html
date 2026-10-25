@@ -117,7 +117,11 @@
         <input type="radio" formControlName="delivery" value="courier" />
         <span>
           Courier to me{{ courierFree ? ' – free' : '' }}
-          <small>Anywhere in South Africa</small>
+          <small>{{
+            courierFree
+              ? 'Anywhere in South Africa'
+              : 'Anywhere in SA, at your cost. We will quote the courier fee.'
+          }}</small>
         </span>
       </label>
       <label class="choice">

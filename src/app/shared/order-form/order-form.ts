@@ -141,7 +141,7 @@ export class OrderForm {
       `Total: ${formatRand(standsTotal(v.quantity))}` +
         (this.specialApplied() ? ` (${this.special} special)` : ''),
       courier
-        ? `Delivery: Courier to me${this.courierFree ? ' (free)' : ''}`
+        ? `Delivery: Courier to me ${this.courierFree ? '(free)' : '(please quote the courier fee)'}`
         : `Delivery: I'll collect in Durbanville`,
     );
     if (courier) lines.push(`Delivery address: ${v.address.trim()}`);

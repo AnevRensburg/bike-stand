@@ -29,8 +29,8 @@ export const SPECIAL: { readonly quantity: number; readonly price: number } | nu
 };
 
 export const DELIVERY = {
-  /** The old site offered free courier anywhere in South Africa. */
-  courierFree: true,
+  /** false: the buyer pays the courier; we quote the cost on WhatsApp. */
+  courierFree: false,
 } as const;
 
 /** "R3 500" style price, without cents. */
