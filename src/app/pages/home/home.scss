@@ -2,43 +2,6 @@
   display: block;
 }
 
-/* ---------- Special banner ---------- */
-
-.promo {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem 0.9rem;
-  padding: 0.6rem var(--gutter);
-  background: var(--accent);
-  color: var(--white);
-  font-size: 0.95rem;
-  text-align: center;
-  text-decoration: none;
-
-  &__tag {
-    padding: 0.15rem 0.6rem;
-    border-radius: 999px;
-    background: var(--ink);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  &__cta {
-    font-weight: 600;
-  }
-
-  &:hover &__cta {
-    text-decoration: underline;
-  }
-}
-
 /* ---------- Hero ---------- */
 
 .hero {
@@ -391,15 +354,6 @@
     line-height: 1;
   }
 
-  &__special {
-    display: inline-block;
-    margin: 0 0 2rem;
-    padding: 0.5rem 1rem;
-    border-radius: 999px;
-    background: rgb(242 107 29 / 0.15);
-    color: #ffb080;
-  }
-
   &__info {
     display: grid;
     gap: 1rem;
@@ -431,7 +385,7 @@
   }
 
   &__form {
-    scroll-margin-top: 3.5rem;
+    scroll-margin-top: 1rem;
 
     &:focus {
       outline: none;

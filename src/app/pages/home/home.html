@@ -2,16 +2,6 @@
   >Skip to the order form</a
 >
 
-@if (special) {
-  <a class="promo" routerLink="/" fragment="order" queryParamsHandling="preserve">
-    <span class="promo__tag">Special</span>
-    <span
-      ><strong>{{ special }}</strong> · save {{ saving }}</span
-    >
-    <span class="promo__cta" aria-hidden="true">Order now →</span>
-  </a>
-}
-
 <header class="hero">
   <div class="hero__inner container">
     <nav class="hero__nav" aria-label="Main">
@@ -45,7 +35,7 @@
             routerLink="/"
             fragment="order"
             queryParamsHandling="preserve"
-            >Order yours · {{ price }}</a
+            >Order yours</a
           >
           <a
             class="button button--ghost"
@@ -192,25 +182,22 @@
           <span class="order__amount">{{ price }}</span>
           <span>per stand</span>
         </p>
-        @if (special) {
-          <p class="order__special"><strong>Special:</strong> {{ special }} (save {{ saving }})</p>
-        }
 
         <ul class="order__info">
           <li>
-            <strong>Fill in the form</strong> and it opens WhatsApp with your order typed out. Just
-            press Send.
+            <strong>Choose how many</strong> and whether you'd like it couriered or want to collect.
           </li>
-          <li><strong>We confirm on WhatsApp</strong> and send you the payment details.</li>
-          @if (courierFree) {
-            <li><strong>Free courier</strong> anywhere in South Africa.</li>
-          } @else {
-            <li>
-              <strong>Courier anywhere in South Africa</strong> at your cost. We'll quote the
-              courier fee on WhatsApp.
-            </li>
-          }
-          <li><strong>Or collect</strong> from us in Durbanville, Cape Town.</li>
+          <li>
+            <strong>Pay by EFT</strong> when you collect, or once we've quoted the courier fee.
+          </li>
+          <li>
+            <strong>Send your order on WhatsApp</strong>. The form types it out for you; just press
+            Send.
+          </li>
+          <li>
+            <strong>Courier anywhere in South Africa</strong> at your cost, or collect from us in
+            Durbanville, Cape Town.
+          </li>
         </ul>
       </div>
 

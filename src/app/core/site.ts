@@ -19,30 +19,27 @@ export const PRODUCT = {
   price: 3500,
 } as const;
 
-/**
- * Multi-buy special shown in the top banner and applied to the order total.
- * Set to `null` to switch the special off everywhere.
- */
-export const SPECIAL: { readonly quantity: number; readonly price: number } | null = {
-  quantity: 2,
-  price: 6800,
-};
-
-export const DELIVERY = {
-  /** false: the buyer pays the courier; we quote the cost on WhatsApp. */
-  courierFree: false,
-} as const;
-
 /** "R3 500" style price, without cents. */
 export const formatRand = (amount: number): string => `R${amount.toLocaleString('en-ZA')}`;
 
-/** Total for a number of stands, applying the special to every full set (e.g. 3 = R6 800 + R3 500). */
-export const standsTotal = (quantity: number): number =>
-  SPECIAL
-    ? Math.floor(quantity / SPECIAL.quantity) * SPECIAL.price +
-      (quantity % SPECIAL.quantity) * PRODUCT.price
-    : quantity * PRODUCT.price;
+/** Total for a number of stands. */
+export const standsTotal = (quantity: number): number => quantity * PRODUCT.price;
 
-/** "2 for R6 800", or null when there is no special. */
-export const specialLabel = (): string | null =>
-  SPECIAL ? `${SPECIAL.quantity} for ${formatRand(SPECIAL.price)}` : null;
+/**
+ * PayFast "pay now" button. The site has no server, so this is PayFast's simple form redirect:
+ * the buyer pays on PayFast and comes back with a reference, then sends the order on WhatsApp.
+ * Always check the payment in the PayFast dashboard before handing over or sending stands.
+ *
+ * `enabled: false` hides PayFast: buyers pay by EFT only (on collection, or after the courier quote).
+ *
+ * `sandbox: true` uses PayFast's public test merchant (no real money). To go live, replace
+ * merchantId and merchantKey with the ones from PayFast → Settings → Integration, set
+ * sandbox to false, and leave the PayFast passphrase empty (it would have to be in this file).
+ */
+export const PAYFAST = {
+  /** Switched off on 2026-12-06: EFT only for now. */
+  enabled: false,
+  sandbox: true,
+  merchantId: '10000100',
+  merchantKey: '46f0cd694581a',
+} as const;

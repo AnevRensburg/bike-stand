@@ -1,15 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import {
-  DELIVERY,
-  PRODUCT,
-  SITE,
-  SPECIAL,
-  formatRand,
-  specialLabel,
-  standsTotal,
-} from '../../core/site';
+import { PRODUCT, SITE, formatRand } from '../../core/site';
 import { OrderForm } from '../../shared/order-form/order-form';
 import { Picture } from '../../shared/picture/picture';
 
@@ -21,7 +13,6 @@ interface Perk {
   readonly text: string;
 }
 
-const special = specialLabel();
 const price = formatRand(PRODUCT.price);
 
 @Component({
@@ -34,12 +25,6 @@ const price = formatRand(PRODUCT.price);
 export class Home {
   protected readonly site = SITE;
   protected readonly price = price;
-  protected readonly special = special;
-  protected readonly courierFree = DELIVERY.courierFree;
-  /** How much the special saves on one set, for the banner. */
-  protected readonly saving = SPECIAL
-    ? formatRand(SPECIAL.quantity * PRODUCT.price - standsTotal(SPECIAL.quantity))
-    : null;
   protected readonly year = new Date().getFullYear();
   protected readonly videoUrl = inject(DomSanitizer).bypassSecurityTrustResourceUrl(
     `https://www.youtube-nocookie.com/embed/${SITE.youtubeId}?rel=0`,
